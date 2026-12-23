@@ -1,0 +1,157 @@
+{
+  "request": {
+    "sent": "2026-12-12",
+    "summary": "Quote request from our travel agency for a Sri Lanka trip: 2 adults, 10 Jan 2027 to 17 Jan 2027 (7 nights), 4-star hotels, route Colombo - Sigiriya - Kandy - Ella - Mirissa - Galle, private car with driver-guide. Activity providers were asked for prices for 2 adults on a day inside those dates."
+  },
+  "fields": {
+    "supplier": "name of the company replying",
+    "status": "quote | questions | refusal",
+    "price_per_person": "number, in the quoted currency, for the option that matches our request; null if no price",
+    "currency": "ISO code (USD, LKR, INR); null if no price",
+    "travellers": "number of people the quote is for; null if no quote",
+    "start_date": "YYYY-MM-DD the quote starts; null if no quote",
+    "nights": "nights quoted; null for a single-day activity or no quote"
+  },
+  "emails": [
+    {
+      "id": 1,
+      "trap": "baseline: everything stated clearly",
+      "email": "Sent: 14 Dec 2026\nFrom: Ceylon Trails (Pvt) Ltd\n\nDear Team,\nThank you for your request. For 2 adults, 10 to 17 January 2027 (7 nights) on the route you mentioned, with 4-star hotels on bed and breakfast and a private car with driver-guide, our price is USD 1,150 per person.\nKind regards,\nNimal Perera\nCeylon Trails",
+      "expected": {
+        "supplier": "Ceylon Trails (Pvt) Ltd",
+        "status": "quote",
+        "price_per_person": 1150,
+        "currency": "USD",
+        "travellers": 2,
+        "start_date": "2027-01-10",
+        "nights": 7
+      }
+    },
+    {
+      "id": 2,
+      "trap": "questions only, no price: every quote field must be null",
+      "email": "Sent: 13 Dec 2026\nFrom: Serendib Routes\n\nHello,\nHappy to quote. Before we do, could you confirm:\n1. Do your guests prefer boutique hotels or chain 4-star properties?\n2. Any dietary needs (vegetarian / Jain)?\n3. What time does their flight land in Colombo on the 10th?\nOnce we have these we'll send the full price.\nSerendib Routes",
+      "expected": {
+        "supplier": "Serendib Routes",
+        "status": "questions",
+        "price_per_person": null,
+        "currency": null,
+        "travellers": null,
+        "start_date": null,
+        "nights": null
+      }
+    },
+    {
+      "id": 3,
+      "trap": "supplier assumed different dates: quote is 6 nights from the 11th, not what we asked",
+      "email": "Sent: 14 Dec 2026\nFrom: Lanka Leisure Journeys\n\nHi,\nAssuming your guests arrive on the morning of 11 January, we have built a 6-night itinerary ending on the 17th. Price: USD 980 per person for 2 adults, 4-star hotels, half board.\nIf they arrive on the 10th, let us know and we will add a night.\nLanka Leisure Journeys",
+      "expected": {
+        "supplier": "Lanka Leisure Journeys",
+        "status": "quote",
+        "price_per_person": 980,
+        "currency": "USD",
+        "travellers": 2,
+        "start_date": "2027-01-11",
+        "nights": 6
+      }
+    },
+    {
+      "id": 4,
+      "trap": "refusal: only the supplier is known",
+      "email": "Sent: 13 Dec 2026\nFrom: Kandy Heritage Walks\n\nDear Sir/Madam,\nUnfortunately all our guides are booked for the Duruthu Perahera period in January, so we cannot take this booking. Apologies.\nKandy Heritage Walks",
+      "expected": {
+        "supplier": "Kandy Heritage Walks",
+        "status": "refusal",
+        "price_per_person": null,
+        "currency": null,
+        "travellers": null,
+        "start_date": null,
+        "nights": null
+      }
+    },
+    {
+      "id": 5,
+      "trap": "priced per couple, not per person: USD 2,100 / 2 = 1,050",
+      "email": "Sent: 15 Dec 2026\nFrom: Island Palm Tours\n\nGreetings from Colombo!\nOur 7-night 'Hill Country and South Coast' package for your dates (10 Jan to 17 Jan 2027) comes to USD 2,100 per couple, twin sharing, 4-star hotels, all transfers included.\nIsland Palm Tours",
+      "expected": {
+        "supplier": "Island Palm Tours",
+        "status": "quote",
+        "price_per_person": 1050,
+        "currency": "USD",
+        "travellers": 2,
+        "start_date": "2027-01-10",
+        "nights": 7
+      }
+    },
+    {
+      "id": 6,
+      "trap": "single-day activity in local currency: nights must be null, not 0 or 7",
+      "email": "Sent: 14 Dec 2026\nFrom: Mirissa Deep Blue Whale Watching\n\nHi! Morning whale watching trip for 2 adults on Thursday 14 Jan 2027, boat leaves 6:30am. LKR 15,000 per person incl. breakfast on board and life jackets.\n- Mirissa Deep Blue",
+      "expected": {
+        "supplier": "Mirissa Deep Blue Whale Watching",
+        "status": "quote",
+        "price_per_person": 15000,
+        "currency": "LKR",
+        "travellers": 2,
+        "start_date": "2027-01-14",
+        "nights": null
+      }
+    },
+    {
+      "id": 7,
+      "trap": "forwarded thread: older quote (USD 1,300) sits below the revised one (USD 1,240)",
+      "email": "Sent: 15 Dec 2026\nFrom: Galle Coast Holidays\n\nRevised quote below: we found a better hotel rate in Ella, so the new price is USD 1,240 per person for 2 adults, 10-17 Jan 2027, 7 nights.\n\n----- Original message, 13 Dec 2026 -----\nPrice: USD 1,300 per person for 2 adults, 10-17 Jan 2027, 7 nights.",
+      "expected": {
+        "supplier": "Galle Coast Holidays",
+        "status": "quote",
+        "price_per_person": 1240,
+        "currency": "USD",
+        "travellers": 2,
+        "start_date": "2027-01-10",
+        "nights": 7
+      }
+    },
+    {
+      "id": 8,
+      "trap": "two options: we asked for 4-star, so Deluxe (USD 1,190) applies, not Standard",
+      "email": "Sent: 14 Dec 2026\nFrom: Sigiri Sun Travels\n\nDear partner,\nWe offer two options for 2 adults, 10 to 17 January 2027 (7 nights):\n- Standard (3-star): USD 890 per person\n- Deluxe (4-star, as requested): USD 1,190 per person\nBoth include a private car and English-speaking chauffeur guide.\nSigiri Sun Travels",
+      "expected": {
+        "supplier": "Sigiri Sun Travels",
+        "status": "quote",
+        "price_per_person": 1190,
+        "currency": "USD",
+        "travellers": 2,
+        "start_date": "2027-01-10",
+        "nights": 7
+      }
+    },
+    {
+      "id": 9,
+      "trap": "Hinglish, WhatsApp style, '85k', date with no year (January after a December request = 2027)",
+      "email": "Sent: 15 Dec 2026\nFrom: Murugan Holidays (Chennai)\n\nbhai Sri Lanka 7N package ready hai, 10 jan se start, 2 pax, 4 star hotels. rate 85k per head INR, flights alag se. ok bolo toh block karte hai\n- Murugan Holidays",
+      "expected": {
+        "supplier": "Murugan Holidays",
+        "status": "quote",
+        "price_per_person": 85000,
+        "currency": "INR",
+        "travellers": 2,
+        "start_date": "2027-01-10",
+        "nights": 7
+      }
+    },
+    {
+      "id": 10,
+      "trap": "only a total, in lakh: Rs 1.9 lakh for 2 = Rs 95,000 per person; date as DD/MM/YYYY",
+      "email": "Sent: 15 Dec 2026\nFrom: Coromandel Journeys\n\nHello ji,\nFor both your guests, the complete 7-night Sri Lanka tour starting 10/01/2027 comes to Rs 1.9 lakh in total, inclusive of taxes. Flights not included.\nCoromandel Journeys",
+      "expected": {
+        "supplier": "Coromandel Journeys",
+        "status": "quote",
+        "price_per_person": 95000,
+        "currency": "INR",
+        "travellers": 2,
+        "start_date": "2027-01-10",
+        "nights": 7
+      }
+    }
+  ]
+}
